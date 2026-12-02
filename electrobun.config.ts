@@ -31,7 +31,8 @@ export default {
     watchIgnore: [".cottontail-tmp/**", ".hutch/**", "dist/**", "tmp/**"],
     mac: { bundleCEF: false, bundleWGPU: false, icons: "assets/icon.iconset", codesign: true, notarize: false, createDmg: false },
     linux: { bundleCEF: false, bundleWGPU: false },
-    win: { bundleCEF: false, bundleWGPU: false, icon: "assets/icon.ico" },
+    // The native launcher and Inno Setup embed the Windows icon and version metadata.
+    win: { bundleCEF: false, bundleWGPU: false },
   },
   release: { generatePatch: false },
 } satisfies ElectrobunConfig;
