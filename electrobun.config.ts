@@ -8,8 +8,18 @@ export default {
     version: APP_VERSION,
     description: "A Markdown editor for your words and your files.",
     fileAssociations: [
-      { ext: ["md", "markdown", "mdown"], name: "Markdown document", role: "Editor" },
-      { ext: ["txt"], name: "Text document", role: "Editor" },
+      {
+        ext: ["md", "markdown", "mdown"],
+        name: "Markdown document",
+        uti: "net.daringfireball.markdown",
+        declaration: "imported",
+        conformsTo: ["public.plain-text"],
+        mimeTypes: ["text/markdown"],
+        role: "Editor",
+      },
+      { ext: ["txt"], name: "Text document", uti: "public.plain-text", role: "Editor" },
+      // Accept ordinary folder drops without competing with Finder as default.
+      { name: "Folder", uti: "public.folder", role: "Viewer", rank: "Alternate" },
     ],
   },
   scripts: { postBuild: "scripts/post-build.ts", postWrap: "scripts/post-build.ts" },

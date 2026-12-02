@@ -9,19 +9,19 @@ import config from "../electrobun.config.ts";
 import { MARKDOWN_EXTENSIONS, isMarkdownPath, launchRequestFromFileActivation, launchRequestFromLaunch, pathFromLaunch, setFileActivationReceiver, takeInitialFileActivation, type LaunchRequest } from "../src/platform/file-open.ts";
 
 test("macOS advertises Markdown, plain-text documents and alternate folder handling", () => {
-  assert.deepEqual(config.app.fileAssociations, [{
-    ext: [...MARKDOWN_EXTENSIONS],
-    name: "Markdown document",
-    role: "Editor",
-  }, { ext: ["txt"], name: "Text document", role: "Editor" }]);
-  const postBuild = readFileSync(new URL("../scripts/post-build.ts", import.meta.url), "utf8");
-  assert.match(postBuild, /"UTExportedTypeDeclarations", "UTImportedTypeDeclarations"/);
-  assert.match(postBuild, /LSItemContentTypes:0 string net\.daringfireball\.markdown/);
-  assert.match(postBuild, /CFBundleDocumentTypes:1:LSItemContentTypes:0 string public\.plain-text/);
-  assert.match(postBuild, /CFBundleDocumentTypes:2:LSItemContentTypes:0 string public\.folder/);
-  assert.match(postBuild, /CFBundleDocumentTypes:2:CFBundleTypeRole string Viewer/);
-  assert.match(postBuild, /CFBundleDocumentTypes:2:LSHandlerRank string Alternate/);
-  assert.match(postBuild, /UTImportedTypeDeclarations:0:UTTypeConformsTo:0 string public\.plain-text/);
+  assert.deepEqual(config.app.fileAssociations, [
+    {
+      ext: [...MARKDOWN_EXTENSIONS],
+      name: "Markdown document",
+      uti: "net.daringfireball.markdown",
+      declaration: "imported",
+      conformsTo: ["public.plain-text"],
+      mimeTypes: ["text/markdown"],
+      role: "Editor",
+    },
+    { ext: ["txt"], name: "Text document", uti: "public.plain-text", role: "Editor" },
+    { name: "Folder", uti: "public.folder", role: "Viewer", rank: "Alternate" },
+  ]);
   const main = readFileSync(new URL("../src/main.ts", import.meta.url), "utf8");
   assert.match(main, /^import \{ launchRequestFromLaunch, resolveRelativeLink, setFileActivationReceiver, takeInitialFileActivation \} from "\.\/platform\/file-open\.ts";/);
 });

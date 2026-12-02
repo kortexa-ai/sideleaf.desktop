@@ -13,11 +13,11 @@ const version = versionMatch.slice(1).join(".");
 const resourceVersion = `${versionMatch.slice(1).join(",")},0`;
 const runtime = dependencies.objects.find((entry) => entry.product === "cottontail");
 const desktop = dependencies.objects.find((entry) => entry.product === "electrobun");
-if (runtime?.revision !== "54fcb3d08a7ce59139f83fee24eee70e567d4e56" || desktop?.version !== "2.0.2-beta.27") {
+if (runtime?.revision !== "ad001f13c112051dc680e8b932d7b54a821ad5e0" || desktop?.version !== "2.0.8") {
   throw new Error("Review the Windows stack-limit adapter before changing the desktop runtime.");
 }
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const originalHash = "a3f5a4f5785e043735c24742218ce9c3785b7f0bc77f8ad098be62b5d24a081c";
+const originalHash = "c01a77175673f711ccb264cc84ef5ce1ab0fbf4d07b3fafcbb33721607a8e514";
 const environment = process.env.ELECTROBUN_BUILD_ENV ?? "dev";
 if (!["dev", "canary", "stable"].includes(environment)) throw new Error("Unknown build environment.");
 const buildDir = resolve("build", `${environment}-win-x64`);

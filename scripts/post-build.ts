@@ -58,46 +58,11 @@ if (process.platform === "darwin") {
     copyFileSync("dist/native/sideleaf", command);
     chmodSync(command, 0o755);
   }
-  // This is the actual minimum encoded in the pinned Cottontail Mach-O binary.
+  // Keep the supported Sideleaf macOS minimum in the app and installer metadata.
   const plist = join(root, "Contents", "Info.plist");
   const buddy = "/usr/libexec/PlistBuddy";
   const value = "LSMinimumSystemVersion";
   let present = false;
   try { execFileSync(buddy, ["-c", `Print :${value}`, plist], { stdio: "ignore" }); present = true; } catch { /* Add a missing key. */ }
   execFileSync(buddy, ["-c", present ? `Set :${value} 26.6.2` : `Add :${value} string 26.6.2`, plist]);
-  if (!wrapper) {
-    // Electrobun currently exports one app-specific UTI per extension. macOS
-    // identifies Markdown as net.daringfireball.markdown, so claim that shared
-    // type and import its tags instead of competing with synthetic identifiers.
-    for (const key of ["UTExportedTypeDeclarations", "UTImportedTypeDeclarations"]) {
-      try { execFileSync(buddy, ["-c", `Delete :${key}`, plist], { stdio: "ignore" }); } catch { /* Optional generated key. */ }
-    }
-    execFileSync(buddy, ["-c", "Delete :CFBundleDocumentTypes:0:LSItemContentTypes", plist]);
-    execFileSync(buddy, ["-c", "Delete :CFBundleDocumentTypes:1:LSItemContentTypes", plist]);
-    for (const command of [
-      "Add :CFBundleDocumentTypes:0:LSItemContentTypes array",
-      "Add :CFBundleDocumentTypes:0:LSItemContentTypes:0 string net.daringfireball.markdown",
-      "Add :CFBundleDocumentTypes:1:LSItemContentTypes array",
-      "Add :CFBundleDocumentTypes:1:LSItemContentTypes:0 string public.plain-text",
-      // Accept ordinary folder drops without competing with Finder as default.
-      "Add :CFBundleDocumentTypes:2 dict",
-      "Add :CFBundleDocumentTypes:2:CFBundleTypeName string Folder",
-      "Add :CFBundleDocumentTypes:2:CFBundleTypeRole string Viewer",
-      "Add :CFBundleDocumentTypes:2:LSHandlerRank string Alternate",
-      "Add :CFBundleDocumentTypes:2:LSItemContentTypes array",
-      "Add :CFBundleDocumentTypes:2:LSItemContentTypes:0 string public.folder",
-      "Add :UTImportedTypeDeclarations array",
-      "Add :UTImportedTypeDeclarations:0 dict",
-      "Add :UTImportedTypeDeclarations:0:UTTypeIdentifier string net.daringfireball.markdown",
-      "Add :UTImportedTypeDeclarations:0:UTTypeDescription string Markdown document",
-      "Add :UTImportedTypeDeclarations:0:UTTypeConformsTo array",
-      "Add :UTImportedTypeDeclarations:0:UTTypeConformsTo:0 string public.plain-text",
-      "Add :UTImportedTypeDeclarations:0:UTTypeTagSpecification dict",
-      "Add :UTImportedTypeDeclarations:0:UTTypeTagSpecification:public.filename-extension array",
-      "Add :UTImportedTypeDeclarations:0:UTTypeTagSpecification:public.filename-extension:0 string md",
-      "Add :UTImportedTypeDeclarations:0:UTTypeTagSpecification:public.filename-extension:1 string markdown",
-      "Add :UTImportedTypeDeclarations:0:UTTypeTagSpecification:public.filename-extension:2 string mdown",
-      "Add :UTImportedTypeDeclarations:0:UTTypeTagSpecification:public.mime-type string text/markdown",
-    ]) execFileSync(buddy, ["-c", command, plist]);
-  }
 }

@@ -32,14 +32,14 @@ They include the upstream source and patches needed to rebuild the library and
 the runtime that links it. You may modify and relink these components for your
 own use; the Sideleaf terms do not restrict the rights their licenses grant.
 
-The pinned inputs for v0.1.0 are:
+The pinned inputs for the current source tree are:
 
-- [Cottontail](https://github.com/blackboardsh/cottontail/tree/54fcb3d08a7ce59139f83fee24eee70e567d4e56),
+- [Cottontail](https://github.com/blackboardsh/cottontail/tree/ad001f13c112051dc680e8b932d7b54a821ad5e0),
   including its build scripts and runtime module source.
-- [JavaScriptCore build scripts and patches](https://github.com/blackboardsh/jsc/tree/46a8b00303faeba2c09854e78511845e9ccbeb9a),
+- [JavaScriptCore build scripts and patches](https://github.com/blackboardsh/jsc/tree/3336391be54dc61413bca043bd55e13ce19220bd),
   based on [WebKit 27877cc2](https://github.com/WebKit/WebKit/tree/27877cc2acd8a3cea8b3827ddb48d6c6c0177714).
 - [ICU 70.1](https://github.com/unicode-org/icu/releases/tag/release-70-1).
-- [Electrobun 2.0.2-beta.27](https://github.com/blackboardsh/electrobun/tree/39ed16f1aae430fb78ca37f704ffa30198a5a197).
+- [Electrobun 2.0.8](https://github.com/blackboardsh/electrobun/tree/3a618ef823e6d7755326b8783ca5b9e14b94a209).
 
 Use the included JavaScriptCore workflow for your platform to build a changed
 static SDK, then set `COTTONTAIL_JSC_ARCHIVE` to that SDK when running Cottontail's

@@ -5,9 +5,11 @@ import { join, resolve } from "node:path";
 
 await mkdir("dist/native", { recursive: true });
 if (process.platform === "darwin") {
-  execFileSync("xcrun", ["clang", "-Os", "-Wall", "-Wextra", "src/platform/cli-launcher.c", "-o", "dist/native/sideleaf"], { stdio: "inherit" });
-  execFileSync("xcrun", ["clang", "-Os", "-Wall", "-Wextra", "src/platform/macos-launcher.c", "-o", "dist/native/sideleaf-launcher"], { stdio: "inherit" });
-  execFileSync("xcrun", ["swiftc", "-O", "-emit-library", "-module-name", "SideleafDialogs", "src/platform/save-dialog.swift", "-o", "dist/native/libSideleafDialogs.dylib"], { stdio: "inherit" });
+  // Use Sideleaf's declared minimum even when building with a newer SDK.
+  const target = `${process.arch === "arm64" ? "arm64" : "x86_64"}-apple-macos26.6.2`;
+  execFileSync("xcrun", ["clang", "-target", target, "-Os", "-Wall", "-Wextra", "src/platform/cli-launcher.c", "-o", "dist/native/sideleaf"], { stdio: "inherit" });
+  execFileSync("xcrun", ["clang", "-target", target, "-Os", "-Wall", "-Wextra", "src/platform/macos-launcher.c", "-o", "dist/native/sideleaf-launcher"], { stdio: "inherit" });
+  execFileSync("xcrun", ["swiftc", "-target", target, "-O", "-emit-library", "-module-name", "SideleafDialogs", "src/platform/save-dialog.swift", "-o", "dist/native/libSideleafDialogs.dylib"], { stdio: "inherit" });
 }
 if (process.platform === "win32") {
   const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");

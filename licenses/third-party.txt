@@ -5,7 +5,7 @@ See THIRD_PARTY_NOTICES.md for corresponding source and relinking information.
 
 ========================================================================
 
-Cottontail 0.7.0-canary.10 and zig-asar 0.2.7
+Cottontail 0.7.9-canary.1 and zig-asar 0.2.7
 
 Their pinned package.json files declare MIT and Blackboard Technologies Inc. as author.
 
@@ -878,8 +878,8 @@ THE SOFTWARE.
 
 ========================================================================
 
-Electrobun 2.0.2-beta.27
-Source: https://raw.githubusercontent.com/blackboardsh/electrobun/39ed16f1aae430fb78ca37f704ffa30198a5a197/LICENSE
+Electrobun 2.0.8
+Source: https://raw.githubusercontent.com/blackboardsh/electrobun/3a618ef823e6d7755326b8783ca5b9e14b94a209/LICENSE
 
 MIT License
 
@@ -906,7 +906,7 @@ SOFTWARE.
 ========================================================================
 
 Cottontail compiler and vendored notices
-Source: https://raw.githubusercontent.com/blackboardsh/cottontail/54fcb3d08a7ce59139f83fee24eee70e567d4e56/src/compiler/LICENSE.md
+Source: https://raw.githubusercontent.com/blackboardsh/cottontail/ad001f13c112051dc680e8b932d7b54a821ad5e0/src/compiler/LICENSE.md
 
 Bun itself is MIT-licensed.
 
@@ -995,7 +995,7 @@ For compatibility reasons, the following packages are embedded into Bun's binary
 ========================================================================
 
 libuv in Cottontail
-Source: https://raw.githubusercontent.com/blackboardsh/cottontail/54fcb3d08a7ce59139f83fee24eee70e567d4e56/vendors/libuv/LICENSE
+Source: https://raw.githubusercontent.com/blackboardsh/cottontail/ad001f13c112051dc680e8b932d7b54a821ad5e0/vendors/libuv/LICENSE
 
 Copyright (c) 2015-present libuv project contributors.
 

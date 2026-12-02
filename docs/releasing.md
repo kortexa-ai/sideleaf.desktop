@@ -1,7 +1,7 @@
 # Releasing Sideleaf
 
-Use native macOS and Windows machines and the committed `bun.lock`. The pinned
-runtime currently requires macOS 26.6.2 on Apple Silicon. The Windows release
+Use native macOS and Windows machines and the committed `bun.lock`. Sideleaf
+supports macOS 26.6.2 and later on Apple Silicon. The Windows release
 is tested on Windows 11 x64 and uses the installed WebView2 Evergreen runtime.
 
 ## Build
@@ -33,7 +33,7 @@ The `postBuild` hook trims the unused V8 pack, configures the Windows launcher,
 and bundles checksum-verified ICU compatibility data before signing and
 compression. Bundling the data allows offline first launch on older system ICU
 versions. HTTP/TLS packs remain available for version checks. The `postWrap` hook
-sets the macOS installer's minimum OS requirement to match the runtime. Do not
+sets the macOS installer's minimum OS requirement to match the app. Do not
 modify a signed app after packaging.
 
 The Mac download is a conventional drag-to-Applications DMG containing the actual
